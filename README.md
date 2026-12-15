@@ -6,9 +6,10 @@ Fork of [antfu/skills](https://github.com/antfu/skills). Upstream skills live in
 
 [wechat-article-formatting](personal-skills/wechat-article-formatting/SKILL.md) — 将 Markdown、纯文本或 HTML 排成微信公众号正文，检查移动端阅读效果。[安装与使用](docs/install-wechat-article-formatting-skill.md)
 
-```bash
-pnpx skills add VkRainB/MySkills --skill wechat-article-formatting
-```
+| 操作 | 命令 |
+|---|---|
+| 安装全部个人技能 | `pnpx skills add https://github.com/VkRainB/MySkills/tree/main/personal-skills --skill '*' -g` |
+| 安装单个个人技能 | `pnpx skills add VkRainB/MySkills --skill <skill-name> -g` |
 
 Add personal skills under `personal-skills/<name>/SKILL.md` with a name unique across both directories. [skills.sh.json](skills.sh.json) makes this directory discoverable by the CLI. No `meta.ts` entry is needed; upstream cleanup only manages `skills/` and `sources/`.
 
