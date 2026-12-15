@@ -15,6 +15,7 @@ Effective data fetching patterns for SSR-friendly, performant Nuxt applications.
 | User interactions (clicks, forms) | `$fetch` |
 | Third-party SDK/API | `useAsyncData` with custom function |
 | Multiple parallel requests | `useAsyncData` with `Promise.all` |
+| Reusable API client with shared defaults | `createUseFetch` factory |
 
 ## Await vs Non-Await Usage
 
@@ -109,11 +110,13 @@ const { data } = await useAsyncData(
 // Dynamic keys for parameterized data
 const route = useRoute()
 const { data: post } = await useAsyncData(
-  `post-${route.params.id}`,
+  () => `post-${route.params.id}`,
   () => fetchPost(route.params.id),
 )
 </script>
 ```
+
+Keys identify the result, including any route, locale, or filter inputs. Use a getter or computed key when those inputs can change without remounting the component. A string built once in setup does not update with them. Prerendered pages can also share data by key, so route-dependent results need distinct keys.
 
 ## Handle Loading States Properly
 
@@ -273,18 +276,20 @@ function loadUser(id: string) {
 </script>
 ```
 
-## Server-only Fetching
+## SSR Fetching and Hydration Reuse
+
+`server: true` enables fetching during SSR. Nuxt reuses the payload during hydration, but a cache miss on client navigation can still fetch.
 
 ```vue
 <script setup lang="ts">
-// Only fetch on server, skip on client navigation
 const { data } = await useFetch('/api/static-content', {
   server: true,
   lazy: true,
-  getCachedData: (key, nuxtApp) => nuxtApp.payload.data[key],
 })
 </script>
 ```
+
+When providing `getCachedData`, define when cached entries expire and which refresh causes bypass them. With granular cached data enabled, the callback can run for watches and manual refreshes too; returning an old entry can prevent the handler from fetching fresh data. Return `undefined` for a cache miss.
 
 ## Error Handling
 
@@ -327,6 +332,51 @@ const { refresh } = await useFetch('/api/user', { key: 'current-user' })
 </script>
 ```
 
+## Centralize API Config with createUseFetch
+
+Instead of hand-rolling a wrapper around `useFetch` (and worrying about whether to `await` it), use the `createUseFetch` factory. It produces a fully typed composable with shared `baseURL`, headers, and interceptors:
+
+```ts
+// app/composables/useAPI.ts
+export const useAPI = createUseFetch({
+  baseURL: 'https://api.nuxt.com',
+  onRequest({ options }) {
+    const { session } = useUserSession()
+    if (session.value?.token) {
+      options.headers.set('Authorization', `Bearer ${session.value.token}`)
+    }
+  },
+  async onResponseError({ response }) {
+    if (response.status === 401) await navigateTo('/login')
+  },
+})
+```
+
+```vue
+<script setup lang="ts">
+const { data: profile } = await useAPI('/me') // auth + 401 handling baked in
+</script>
+```
+
+To add reusable behavior (polling, refresh on focus, extra options or return values), pass `addons` built with `defineUseFetchAddon` / `defineUseAsyncDataAddon` to the factory (v4.6+); see core-data-fetching.
+
+For lower-level control, create a custom `$fetch` instance in a plugin and wrap it with `useAsyncData` (or pass it to `createUseFetch`) — this avoids double fetching during SSR:
+
+```ts
+// app/plugins/api.ts
+export default defineNuxtPlugin(() => {
+  const api = $fetch.create({ baseURL: 'https://api.nuxt.com' })
+  return { provide: { api } }
+})
+```
+
+```vue
+<script setup lang="ts">
+const { $api } = useNuxtApp()
+const { data } = await useAsyncData('modules', () => $api('/modules'))
+</script>
+```
+
 ## Avoid useAsyncData for Side Effects
 
 ### ❌ Wrong: Side Effects in useAsyncData
@@ -350,8 +400,9 @@ await callOnce(async () => {
 
 <!-- 
 Source references:
-- https://nuxt.com/docs/getting-started/data-fetching
-- https://nuxt.com/docs/api/composables/use-fetch
-- https://nuxt.com/docs/api/composables/use-async-data
-- https://nuxt.com/docs/api/composables/use-lazy-fetch
+- https://nuxt.com/docs/4.x/getting-started/data-fetching
+- https://nuxt.com/docs/4.x/api/composables/use-fetch
+- https://nuxt.com/docs/4.x/api/composables/use-async-data
+- https://nuxt.com/docs/4.x/api/composables/use-lazy-fetch
+- https://nuxt.com/docs/4.x/guide/recipes/custom-usefetch
 -->

@@ -1,5 +1,5 @@
 # Generation Info
 
 - **Source:** `sources/vue`
-- **Git SHA:** `dcf363038ab2f5b4571028669cf893d084b6b207`
-- **Generated:** 2026-01-28
+- **Git SHA:** `40aa88af0094f7bab4aaf786e55c748a6a251d88`
+- **Generated:** 2026-09-25

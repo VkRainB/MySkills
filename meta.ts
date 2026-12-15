@@ -1,61 +1,16 @@
-export interface VendorSkillMeta {
-  official?: boolean
-  source: string
-  skills: Record<string, string> // sourceSkillName -> outputSkillName
-}
-
 /**
- * Repositories to clone as submodules and generate skills from source
+ * Repositories to clone into `sources/` (git-ignored, see `scripts/cli.ts`) and generate skills from
  */
-export const submodules = {
+export const sources = {
   vue: 'https://github.com/vuejs/docs',
   nuxt: 'https://github.com/nuxt/nuxt',
   vite: 'https://github.com/vitejs/vite',
   unocss: 'https://github.com/unocss/unocss',
   pnpm: 'https://github.com/pnpm/pnpm.io',
   pinia: 'https://github.com/vuejs/pinia',
-  tsdown: 'https://github.com/rolldown/tsdown',
   vitest: 'https://github.com/vitest-dev/vitest',
   vitepress: 'https://github.com/vuejs/vitepress',
-}
-
-/**
- * Already generated skills, sync with their `skills/` directory
- */
-export const vendors: Record<string, VendorSkillMeta> = {
-  'slidev': {
-    official: true,
-    source: 'https://github.com/slidevjs/slidev',
-    skills: {
-      slidev: 'slidev',
-    },
-  },
-  'vueuse': {
-    official: true,
-    source: 'https://github.com/vueuse/skills',
-    skills: {
-      'vueuse-functions': 'vueuse-functions',
-    },
-  },
-  'vue-best-practices': {
-    source: 'https://github.com/hyf0/vue-skills',
-    skills: {
-      'vue-best-practices': 'vue-best-practices',
-    },
-  },
-  'turborepo': {
-    official: true,
-    source: 'https://github.com/vercel/turborepo',
-    skills: {
-      turborepo: 'turborepo',
-    },
-  },
-  'web-design-guidelines': {
-    source: 'https://github.com/vercel-labs/agent-skills',
-    skills: {
-      'web-design-guidelines': 'web-design-guidelines',
-    },
-  },
+  nitro: 'https://github.com/nitrojs/nitro',
 }
 
 /**
@@ -63,4 +18,12 @@ export const vendors: Record<string, VendorSkillMeta> = {
  */
 export const manual = [
   'antfu',
+  'antfu-create-pr',
+  'antfu-dispatcher',
+  'antfu-issue-triage',
+  'antfu-query',
+  'antfu-repo-security',
+  'antfu-review',
+  'antfu-simplify',
+  'antfu-upgrade-deps',
 ]
