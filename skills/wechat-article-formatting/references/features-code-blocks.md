@@ -1,11 +1,13 @@
 ---
-name: 代码展示
+name: features-code-blocks
 description: 微信公众号技术文章的代码块样式、语法高亮方案和最佳展示实践
 ---
 
 # 代码展示
 
-技术类公众号文章经常需要展示代码，本节介绍如何在公众号中优雅地展示代码。
+保留源代码的缩进、换行和标点。将代码作为文本转义后嵌入 HTML，不能把其中的标签当成正文元素执行。窄屏优先用 `white-space:pre-wrap;overflow-wrap:anywhere`，不在代码中插入多余的换行字符。
+
+[微信公众号代码限制](#微信公众号代码限制) · [行内代码](#行内代码) · [代码块样式](#代码块样式) · [手动语法高亮](#手动语法高亮) · [代码截图方案](#代码截图方案) · [终端与命令行样式](#终端与命令行样式) · [代码对比](#代码对比) · [代码展示最佳实践](#代码展示最佳实践)
 
 ## 微信公众号代码限制
 
@@ -230,7 +232,7 @@ console.log(add(1, 2));</pre>
 </p>
 ```
 
-## 终端/命令行样式
+## 终端与命令行样式
 
 ```html
 <div style="
@@ -316,19 +318,13 @@ console.log(`Hello ${name}`);</pre>
 ### 代码说明模板
 
 ```html
-<!-- 代码前的说明 -->
-<p style="font-size: 15px; color: #3f3f3f; margin-bottom: 1em;">
-  下面的代码展示了如何使用 <code style="...">async/await</code> 处理异步请求：
-</p>
-
-<!-- 代码块 -->
-<div style="...">
-  <!-- 代码内容 -->
-</div>
-
-<!-- 代码后的解释 -->
-<p style="font-size: 14px; color: #666; margin-top: 1em; line-height: 1.8;">
-  <strong>代码解析</strong>：第 3 行使用 <code>await</code> 等待请求完成，
-  第 5 行处理可能的错误情况。
-</p>
+<p style="font-size:15px;line-height:2">用 <code>filter</code> 选出低于 10 的分数：</p>
+<pre style="padding:12px;background:#f4f4f4;white-space:pre-wrap;overflow-wrap:anywhere"><code>const scores = [7, 12, 9]
+const low = scores.filter(score =&gt; score &lt; 10)</code></pre>
+<p style="font-size:14px;color:#666">结果为 <code>[7, 9]</code>，原数组保持不变。</p>
 ```
+
+<!--
+Source references:
+- https://github.com/VkRainB/MySkills/blob/ba144805f476a9ab485cb954631818e293568160/skills/wechat-article-formatting/references/features-code-blocks.md
+-->

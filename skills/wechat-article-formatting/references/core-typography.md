@@ -1,11 +1,13 @@
 ---
-name: 排版基础
+name: core-typography
 description: 微信公众号文章的字体、字号、行高、颜色等基础样式规范
 ---
 
 # 排版基础
 
-微信公众号文章在移动端阅读为主，排版需要兼顾可读性和美观性。以下是经过验证的基础样式规范。
+没有指定品牌样式时，先选一组正文、标题和辅助文字样式，全文复用。示例值是排版起点，以微信客户端预览为准。
+
+[字体选择](#字体选择) · [字号规范](#字号规范) · [行高设置](#行高设置) · [颜色规范](#颜色规范) · [对齐方式](#对齐方式) · [首行缩进](#首行缩进) · [字间距](#字间距) · [快速参考](#快速参考)
 
 ## 字体选择
 
@@ -74,7 +76,7 @@ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
 |------|----------|------|
 | 正文 | #3f3f3f 或 #333333 | 深灰，比纯黑柔和 |
 | 标题 | #1a1a1a 或 #000000 | 接近纯黑，突出层级 |
-| 辅助文字 | #888888 或 #999999 | 灰色，用于注释 |
+| 辅助文字 | #666666 | 白底小字也要清晰可读 |
 | 链接/强调 | #576b95 | 微信默认链接蓝 |
 | 重点强调 | #c7000b 或品牌色 | 用于关键词高亮 |
 
@@ -109,7 +111,7 @@ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
 <p style="text-align: center;">
   <img src="image.jpg" style="max-width: 100%;" />
 </p>
-<p style="text-align: center; font-size: 12px; color: #888;">
+<p style="text-align: center; font-size: 13px; color: #666;">
   图 1：示意图说明
 </p>
 ```
@@ -182,3 +184,8 @@ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
   标题文字
 </h2>
 ```
+
+<!--
+Source references:
+- https://github.com/VkRainB/MySkills/blob/ba144805f476a9ab485cb954631818e293568160/skills/wechat-article-formatting/references/core-typography.md
+-->

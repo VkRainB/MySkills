@@ -14,7 +14,7 @@ export const sources = {
 }
 
 /**
- * Hand-written skills with Anthony Fu's preferences/tastes/recommendations
+ * Hand-written skills retained by the cleanup command
  */
 export const manual = [
   'antfu',
@@ -26,4 +26,5 @@ export const manual = [
   'antfu-review',
   'antfu-simplify',
   'antfu-upgrade-deps',
+  'wechat-article-formatting',
 ]

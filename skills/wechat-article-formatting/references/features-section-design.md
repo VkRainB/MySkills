@@ -1,11 +1,13 @@
 ---
-name: 高级章节设计
+name: features-section-design
 description: 微信公众号文章的编号章节、案例展示、进阶模块等高级排版设计
 ---
 
 # 高级章节设计
 
-高级章节设计能让文章结构更加清晰、专业，帮助读者快速定位和理解内容。本节介绍编号章节、案例展示等高级排版技巧。
+步骤有先后关系时编号；分类信息用标签；需要比较前后效果时用案例。相同层级沿用同一套样式，正文不重复公众号标题。
+
+[编号章节设计](#编号章节设计) · [标签式标题](#标签式标题) · [案例展示设计](#案例展示设计) · [进阶玩法模块](#进阶玩法模块) · [总结性设计](#总结性设计) · [使用建议](#使用建议)
 
 ## 编号章节设计
 
@@ -473,121 +475,13 @@ description: 微信公众号文章的编号章节、案例展示、进阶模块�
 </div>
 ```
 
-## 互动引导设计
-
-### 三按钮引导
-
-```html
-<!-- 点赞/在看/星标 引导 -->
-<div style="
-  margin: 2.5em 0;
-  text-align: center;
-">
-  <p style="
-    margin: 0 0 15px;
-    font-size: 14px;
-    color: #666;
-  ">觉得有用？点个「在看」支持一下</p>
-
-  <div style="
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-  ">
-    <!-- 点赞 -->
-    <div style="text-align: center; cursor: pointer;">
-      <div style="
-        width: 50px;
-        height: 50px;
-        background: #fff5f5;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 24px;
-        margin: 0 auto 8px;
-      ">👍</div>
-      <span style="font-size: 12px; color: #888;">点赞</span>
-    </div>
-
-    <!-- 在看 -->
-    <div style="text-align: center; cursor: pointer;">
-      <div style="
-        width: 50px;
-        height: 50px;
-        background: #f0fff4;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 24px;
-        margin: 0 auto 8px;
-      ">👀</div>
-      <span style="font-size: 12px; color: #888;">在看</span>
-    </div>
-
-    <!-- 星标 -->
-    <div style="text-align: center; cursor: pointer;">
-      <div style="
-        width: 50px;
-        height: 50px;
-        background: #fffbeb;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 24px;
-        margin: 0 auto 8px;
-      ">⭐</div>
-      <span style="font-size: 12px; color: #888;">星标</span>
-    </div>
-  </div>
-</div>
-```
-
-### 简约版引导
-
-```html
-<!-- 简约互动引导 -->
-<p style="
-  text-align: center;
-  color: #888;
-  font-size: 13px;
-  margin: 2em 0;
-">
-  👇 点击「在看」，让更多人看到
-</p>
-```
-
 ## 使用建议
 
-```markdown
-章节设计原则：
+- 主要章节统一使用 `01/02/03` 或 `1/2/3`，子标题不重复编号。标签只补充标题没有表达的分类信息。
+- 案例沿用一致的标题、图片宽度和说明顺序。确认示例中的对比结论和数据来自原稿。
+- 用一句话收束核心观点。仅当原稿已有行动号召时保留，不凭空添加互动要求。
 
-1. 编号一致性
-   - 全文使用同一种编号样式
-   - 01/02/03 或 1/2/3 保持统一
-
-2. 层级清晰
-   - 大编号用于主要章节
-   - 小标题用于子章节
-   - 不要超过 3 级
-
-3. 适度使用标签
-   - 标签用于补充分类信息
-   - 不要每个标题都加标签
-
-4. 案例标准化
-   - 统一使用 case1/case2 格式
-   - 图片尺寸和样式保持一致
-
-5. 总结要醒目
-   - 核心观点用大字展示
-   - 金句配合视觉效果
-   - 行动号召放在文末
-
-6. 互动要自然
-   - 结尾添加互动引导
-   - 不要过度营销感
-```
-
+<!--
+Source references:
+- https://github.com/VkRainB/MySkills/blob/ba144805f476a9ab485cb954631818e293568160/skills/wechat-article-formatting/references/features-section-design.md
+-->

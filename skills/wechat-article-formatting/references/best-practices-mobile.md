@@ -1,41 +1,21 @@
 ---
-name: 移动端适配
+name: best-practices-mobile
 description: 针对手机屏幕的微信公众号文章排版优化策略
 ---
 
 # 移动端适配
 
-微信公众号文章 90%+ 的阅读发生在手机上。本节介绍如何针对移动端进行排版优化。
+优先检查长链接、代码、宽表格和多列卡片，保证无需横向拖动整篇文章就能读完。浏览器窄屏预览不能替代微信客户端预览。
 
-## 屏幕尺寸理解
+[屏幕宽度](#屏幕宽度) · [字号适配](#字号适配) · [行宽与行高](#行宽与行高) · [触控友好设计](#触控友好设计) · [图片适配](#图片适配) · [表格优化](#表格优化) · [间距优化](#间距优化) · [导航与阅读引导](#导航与阅读引导) · [加载性能](#加载性能) · [测试检查清单](#测试检查清单) · [快速适配样式](#快速适配样式)
 
-### 常见手机屏幕宽度
+## 屏幕宽度
 
-| 设备 | 屏幕宽度 | 公众号内容区宽度 |
-|------|----------|------------------|
-| iPhone SE | 375px | ~320px |
-| iPhone 14 | 390px | ~335px |
-| iPhone 14 Pro Max | 430px | ~375px |
-| 主流安卓 | 360-412px | ~305-357px |
-
-**关键数据：**
-- 公众号内容区实际宽度约为 **320-375px**
-- 设计时以 **350px** 为参考宽度
-- 图片最大宽度为 **100%** 自适应
+以 350px 内容区起排，再用 320px 和 375px 检查边界。实际可用宽度随客户端、字体和设备设置变化，不绑定特定手机型号。
 
 ## 字号适配
 
-### 推荐字号范围
-
-```html
-<!-- 移动端友好的字号 -->
-<style>
-  正文：14-16px（推荐 15px）
-  标题：17-20px
-  小字：12-13px
-  最小可读：11px（不推荐更小）
-</style>
-```
+正文从 15–16px 起，标题 18–20px，图注及辅助文字 13–14px。不要为容纳更多列而缩小正文字号。
 
 ### 避免的问题
 
@@ -317,17 +297,16 @@ description: 针对手机屏幕的微信公众号文章排版优化策略
 </div>
 
 <!-- 移动端图片 -->
-<img style="
-  max-width: 100%;
-  height: auto;
-  display: block;
-  margin: 1.5em auto;
-" />
+<img src="cover.jpg" alt="封面示例" style="max-width:100%;height:auto;display:block;margin:1.5em auto" />
 
 <!-- 移动端表格 -->
-<table style="
-  width: 100%;
-  font-size: 13px;
-  border-collapse: collapse;
-">
+<table style="width:100%;font-size:13px;border-collapse:collapse">
+  <tr><th>类型</th><th>建议字号</th></tr>
+  <tr><td>正文</td><td>15–16px</td></tr>
+</table>
 ```
+
+<!--
+Source references:
+- https://github.com/VkRainB/MySkills/blob/ba144805f476a9ab485cb954631818e293568160/skills/wechat-article-formatting/references/best-practices-mobile.md
+-->

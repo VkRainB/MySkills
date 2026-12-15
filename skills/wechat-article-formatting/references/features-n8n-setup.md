@@ -1,138 +1,35 @@
 ---
-name: n8n 配置步骤
-description: 配置 n8n Webhook 与鉴权的完整中文流程
+name: features-n8n-setup
+description: 搭建或检查公众号图片上传和草稿创建的 n8n 服务端工作流，约定请求与响应字段。
 ---
 
-# n8n 配置步骤
+# n8n 服务端工作流
 
-本节说明如何在 n8n 中创建 Webhook 工作流，并将参数写入 `.wechat/config.json`。
+已有可用服务时只需核对下列协议。新建、修改或启用工作流前，确认实例、目标公众号、环境和操作权限。微信凭据留在服务端的凭据管理中。
 
-## 前置条件
+## 搭建
 
-- 已有可访问的 n8n 实例（本地或服务器）
-- 你有权限创建/启用 Workflow
+1. 查看[图片入口](../scripts/n8n-workflows/image-upload.json)与[草稿入口](../scripts/n8n-workflows/create-draft.json)。两份 JSON 只有 Webhook 和响应节点，默认未启用；**没有接入微信服务**。不要直接在生产环境启用。
+2. 分别配置 POST Webhook。远端使用 HTTPS，在 Webhook 节点配置 Header Auth 或 Basic Auth，客户端凭据与之对应。不要把密钥写进表达式或导出的工作流。
+3. 将模板的 `onReceived` 改为 **Using 'Respond to Webhook' Node**。在 Webhook 和响应节点之间加入参数校验、实际的素材上传或草稿创建服务，确认业务结果后再响应。不要原样回传请求头、正文或图片。
+4. 在隔离环境用合成内容分别验证成功和失败分支。测试 URL 仅在监听测试事件时使用；经授权启用后，把生产 URL 的地址和路径分别写入客户端配置。测试和生产不得共用真实素材。
 
-## 步骤 1：创建 Webhook 工作流
+## POST JSON 协议
 
-### 1.1 图片上传工作流
+| 默认路径 | 请求字段 | 成功响应要求 |
+|---|---|---|
+| `/webhook/wechat-upload-image` | `image`（原始 Base64）、`filename`、`type` | `success: true`；按用途返回正文可用的 `url` 或封面 `media_id`。 |
+| `/webhook/wechat-create-draft` | `title`、`content`（正文 HTML）、`author`、`digest`、`thumb_media_id`、`content_source_url` | `success: true` 和非空 `draft_id`；将实际草稿标识映射到该字段。 |
 
-1. 新建 Workflow，添加 **Webhook** 节点
-2. 配置：
-   - HTTP Method：`POST`
-   - Path：`wechat-upload-image`
-   - Response：`Respond immediately`
-3. 在后续节点调用你的“图片上传”服务（公众号素材上传接口或自研服务）
-4. 末尾添加 **Respond to Webhook** 节点，返回 JSON
+失败返回 JSON 对象，例如 `{"success":false,"error":"封面素材不可用"}`。不要返回空响应、数组、原始微信错误对象或只表示已接收的回执。没有服务端去重时，将客户端 `upload.retry_times` 设为 1。
 
-**推荐返回结构：**
+## 本地联调
 
-```json
-{
-  "success": true,
-  "media_id": "MEDIA_ID",
-  "url": "https://..."
-}
-```
-
-### 1.2 草稿创建工作流
-
-1. 新建 Workflow，添加 **Webhook** 节点
-2. 配置：
-   - HTTP Method：`POST`
-   - Path：`wechat-create-draft`
-   - Response：`Respond immediately`
-3. 调用草稿创建接口（公众号草稿箱 API 或中间服务）
-4. 末尾添加 **Respond to Webhook** 节点返回 JSON
-
-**推荐返回结构：**
-
-```json
-{
-  "success": true,
-  "draft_id": "DRAFT_ID"
-}
-```
-
-## 步骤 2：配置鉴权方式
-
-### 2.1 无鉴权（本地/内网）
-
-- 不配置鉴权即可访问 Webhook
-- `config.json` 设置：
-
-```json
-{
-  "n8n": { "auth": { "type": "none" } }
-}
-```
-
-### 2.2 Basic Auth
-
-- n8n 服务开启 Basic Auth
-- `config.json` 设置：
-
-```json
-{
-  "n8n": {
-    "auth": {
-      "type": "basic",
-      "basic": { "username": "admin", "password": "your-password" }
-    }
-  }
-}
-```
-
-### 2.3 Header 鉴权（推荐生产环境）
-
-- 在 Webhook 后添加 IF 节点，校验 Header
-- 示例条件：`{{$json.headers['x-n8n-api-key'] === 'your-secret'}}`
-- `config.json` 设置：
-
-```json
-{
-  "n8n": {
-    "auth": {
-      "type": "header",
-      "header": { "name": "X-N8N-API-KEY", "value": "your-secret" }
-    }
-  }
-}
-```
-
-## 步骤 3：更新本地配置
-
-执行初始化：
-
-```bash
-python -m scripts.config init
-```
-
-编辑 `.wechat/config.json`：
-
-- `n8n.base_url`：你的 n8n 地址，例如 `http://localhost:5678`
-- `n8n.webhooks.upload_image`：`/webhook/wechat-upload-image`
-- `n8n.webhooks.create_draft`：`/webhook/wechat-create-draft`
-- `n8n.auth`：根据实际鉴权填写
-
-## 步骤 4：联调验证
-
-```bash
-# 上传图片
-python -m scripts.upload --workspace "文章标题"
-
-# 创建草稿
-python -m scripts.publish --workspace "文章标题"
-```
-
-验证 `publish/images.json` 与 `publish/draft.json` 返回内容。
-
-## Key Points
-
-- Webhook Path 必须与 `config.json` 完全一致。
-- Workflow 必须启用（Active），否则 Webhook 不可用。
-- 建议使用 Header 鉴权，并在 n8n 中添加校验节点。
+在技能目录运行 `python test/mock_n8n_server.py`，另一个终端使用**独立的测试项目目录**，将客户端指向 `http://127.0.0.1:5679`，使用默认路径和 `none` 鉴权。只发送合成数据。测试服务返回 `TEST_MEDIA_ID` 和 `TEST_DRAFT_ID`，只能证明客户端与本地接口连通。结束后用 Ctrl+C 停止服务，不把测试 ID 用于真实草稿。
 
 <!--
 Source references:
-- scripts/wechat-n8n-integration-3.md
+- https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/
+- ../scripts/core.py
+- ../test/mock_n8n_server.py
 -->

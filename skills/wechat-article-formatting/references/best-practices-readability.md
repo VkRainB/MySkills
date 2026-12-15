@@ -1,11 +1,13 @@
 ---
-name: 可读性优化
+name: best-practices-readability
 description: 提升微信公众号文章阅读体验的技巧和方法
 ---
 
 # 可读性优化
 
-可读性决定读者是否愿意读完文章。本节介绍提升公众号文章可读性的实用技巧。
+先快速扫读标题和加粗词，再逐段对照原稿。若读者必须依靠颜色才能区分层次，先改字号、字重和间距，再调整颜色。
+
+[视觉层次](#视觉层次) · [对比度](#对比度) · [留白艺术](#留白艺术) · [分块阅读](#分块阅读) · [扫描友好](#扫描友好) · [节奏控制](#节奏控制) · [字体与排印](#字体与排印) · [颜色使用](#颜色使用) · [检查清单](#检查清单) · [快速提升模板](#快速提升模板)
 
 ## 视觉层次
 
@@ -59,10 +61,10 @@ description: 提升微信公众号文章阅读体验的技巧和方法
 <p style="color: #3f3f3f;">重要信息用深色</p>
 
 <!-- 次要内容 -->
-<p style="color: #888;">辅助信息用灰色</p>
+<p style="color: #666;">辅助信息用灰色</p>
 
 <!-- 提示内容 -->
-<p style="color: #999; font-size: 13px;">注释和来源用浅灰</p>
+<p style="color: #666; font-size: 13px;">注释和来源保留足够对比度</p>
 ```
 
 ## 对比度
@@ -345,7 +347,7 @@ description: 提升微信公众号文章阅读体验的技巧和方法
   color: #3f3f3f;
   letter-spacing: 1px;
   margin-bottom: 1.5em;
-  text-align: justify;
+  text-align: left;
 ">
   正文内容...
 </p>
@@ -376,3 +378,8 @@ description: 提升微信公众号文章阅读体验的技巧和方法
   引用内容...
 </blockquote>
 ```
+
+<!--
+Source references:
+- https://github.com/VkRainB/MySkills/blob/ba144805f476a9ab485cb954631818e293568160/skills/wechat-article-formatting/references/best-practices-readability.md
+-->

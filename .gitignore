@@ -9,6 +9,11 @@ lib-cov
 logs
 node_modules
 temp
-.claude
-.wechat/config.json
 sources
+.claude
+
+# WeChat article workspaces and local test runs
+**/.wechat/config.json
+skills/wechat-article-formatting/test/.wechat/
+skills/wechat-article-formatting/test/mock_n8n_server.pid
+__pycache__/

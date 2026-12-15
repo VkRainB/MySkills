@@ -1,11 +1,13 @@
 ---
-name: 样式组件
+name: features-components
 description: 微信公众号文章常用的引用框、分隔线、高亮块、卡片等可复用样式组件
 ---
 
 # 样式组件
 
-本节提供一系列可复制使用的公众号样式组件，帮助快速搭建专业的文章排版。
+按原文含义选一种组件，不把示例文案、链接或作者信息带入成稿。复制后检查内联样式；依赖多列布局的卡片在窄屏下改为单列。
+
+[引用框](#引用框) · [提示框](#提示框) · [分隔线](#分隔线) · [高亮块](#高亮块) · [卡片组件](#卡片组件) · [按钮样式](#按钮样式) · [表格样式](#表格样式) · [标签与徽章](#标签与徽章) · [作者信息卡](#作者信息卡) · [编号列表组件](#编号列表组件) · [互动引导组件](#互动引导组件)
 
 ## 引用框
 
@@ -354,7 +356,7 @@ description: 微信公众号文章常用的引用框、分隔线、高亮块、�
 </table>
 ```
 
-## 标签/徽章
+## 标签与徽章
 
 ```html
 <!-- 普通标签 -->
@@ -523,6 +525,8 @@ description: 微信公众号文章常用的引用框、分隔线、高亮块、�
 
 ## 互动引导组件
 
+以下仅是静态排版示例，无法调用微信的点赞、留言等功能。仅在原稿有此意图时保留简短文字，不把装饰图标描述为可点击的控件。
+
 ### 三按钮互动引导
 
 ```html
@@ -632,81 +636,7 @@ description: 微信公众号文章常用的引用框、分隔线、高亮块、�
 </div>
 ```
 
-## 标签式标题组件
-
-### 基础标签标题
-
-```html
-<!-- 标签 + 标题 -->
-<div style="margin: 2.5em 0 1em;">
-  <span style="
-    display: inline-block;
-    background: #f0f0f0;
-    padding: 4px 12px;
-    border-radius: 4px;
-    font-size: 11px;
-    color: #666;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 8px;
-  ">Tool Review</span>
-  <h2 style="
-    margin: 0;
-    font-size: 20px;
-    font-weight: bold;
-    color: #1a1a1a;
-  ">Stitch vs Pencil</h2>
-</div>
-```
-
-### 彩色标签标题
-
-```html
-<!-- 彩色标签 -->
-<div style="margin: 2.5em 0 1em;">
-  <span style="
-    display: inline-block;
-    background: #e6f7ff;
-    color: #1890ff;
-    padding: 4px 12px;
-    border-radius: 4px;
-    font-size: 11px;
-    font-weight: bold;
-    margin-bottom: 8px;
-  ">新功能</span>
-  <h2 style="
-    margin: 0;
-    font-size: 18px;
-    font-weight: bold;
-    color: #333;
-  ">一键导出 React 代码</h2>
-</div>
-```
-
-### 带副标题的标签
-
-```html
-<!-- 完整版：标签 + 主标题 + 副标题 -->
-<div style="margin: 2.5em 0 1em;">
-  <span style="
-    display: inline-block;
-    background: #f6ffed;
-    color: #52c41a;
-    padding: 4px 10px;
-    border-radius: 4px;
-    font-size: 11px;
-    margin-bottom: 10px;
-  ">Workflow</span>
-  <h2 style="
-    margin: 0 0 6px;
-    font-size: 18px;
-    font-weight: bold;
-    color: #1a1a1a;
-  ">MCP + Skills 组合工作流</h2>
-  <p style="
-    margin: 0;
-    font-size: 13px;
-    color: #888;
-  ">全程在一个对话里完成，形成可复用的工作流</p>
-</div>
-```
+<!--
+Source references:
+- https://github.com/VkRainB/MySkills/blob/ba144805f476a9ab485cb954631818e293568160/skills/wechat-article-formatting/references/features-components.md
+-->

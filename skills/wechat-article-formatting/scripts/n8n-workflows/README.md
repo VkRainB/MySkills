@@ -1,17 +1,8 @@
 # n8n Workflows
 
-These are starter workflows for the WeChat article automation.
+[image-upload.json](image-upload.json) and [create-draft.json](create-draft.json) are inactive webhook examples. Neither calls WeChat. Do not activate them as-is or return the incoming request, which can include credentials and article content.
 
-## Import
-
-1. Open n8n UI and import the JSON file.
-2. Update credentials / API keys as needed.
-3. Activate the workflow.
-
-## Workflows
-
-- image-upload.json: accepts an image payload and returns upload result.
-- create-draft.json: accepts HTML content and returns draft creation result.
+Before use, configure authentication, connect the appropriate service, and change `onReceived` to **Using 'Respond to Webhook' Node**. Return only the operation result after the service finishes. See the [workflow setup and response contract](../../references/features-n8n-setup.md).
 
 ## Expected Payloads
 
@@ -37,5 +28,3 @@ Create draft (POST JSON):
   "content_source_url": ""
 }
 ```
-
-Adjust nodes to call your WeChat Official Account API or your internal service.

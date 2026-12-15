@@ -1,10 +1,18 @@
-# Anthony Fu's Skills
+# MySkills
 
-A collection of [Agent Skills](https://agentskills.io/home) reflecting [Anthony Fu](https://github.com/antfu)'s preferences, experience, and best practices, along with usage documentation for the tools.
+Fork of [antfu/skills](https://github.com/antfu/skills) with an additional hand-maintained skill by [VkRainB](https://github.com/VkRainB).
+
+## Fork-specific skill
+
+[wechat-article-formatting](skills/wechat-article-formatting/SKILL.md) — 微信公众号图文排版、移动端检查，以及可选的 n8n 图片上传和草稿创建。[安装与使用](docs/install-wechat-article-formatting-skill.md)
+
+```bash
+pnpx skills add VkRainB/MySkills --skill wechat-article-formatting
+```
 
 ## Installation
 
-This repo mainly hosts the skills. The recommended way to use them is [`@antfu/skills`](https://github.com/antfu/skills-pack), a skills pack installed with [skills-npm](https://github.com/antfu/skills-npm). Besides my own skills, the pack includes curated skills from other authors, and your package manager keeps them in sync:
+For upstream skills, [Anthony Fu's skills pack](https://github.com/antfu/skills-pack) uses [skills-npm](https://github.com/antfu/skills-npm). It does not include the fork-specific skill.
 
 ```bash
 pnpm i -D skills-npm @antfu/skills
@@ -18,13 +26,13 @@ See [antfu/skills-pack](https://github.com/antfu/skills-pack) for the full list 
 To install skills from this repo directly, use the [skills](https://github.com/vercel-labs/skills) CLI:
 
 ```bash
-pnpx skills add antfu/skills --skill='*'
+pnpx skills add VkRainB/MySkills --skill='*'
 ```
 
 or to install all of them globally:
 
 ```bash
-pnpx skills add antfu/skills --skill='*' -g
+pnpx skills add VkRainB/MySkills --skill='*' -g
 ```
 
 ## Skills

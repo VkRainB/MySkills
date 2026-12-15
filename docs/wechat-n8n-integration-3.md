@@ -2,7 +2,7 @@
 
 > 创建时间：2026-01-29
 > 迭代版本：v4 (工作区调整 + 配置模板)
-> 状态：待确认
+> 状态：历史设计稿，示例代码与当前实现有差异。实际操作以[技能入口](../skills/wechat-article-formatting/SKILL.md)与[工作流配置](../skills/wechat-article-formatting/references/features-n8n-setup.md)为准。
 
 ## 📋 确认事项
 
