@@ -4,7 +4,7 @@ Fork of [antfu/skills](https://github.com/antfu/skills) with an additional hand-
 
 ## Fork-specific skill
 
-[wechat-article-formatting](skills/wechat-article-formatting/SKILL.md) — 微信公众号图文排版、移动端检查，以及可选的 n8n 图片上传和草稿创建。[安装与使用](docs/install-wechat-article-formatting-skill.md)
+[wechat-article-formatting](skills/wechat-article-formatting/SKILL.md) — 将 Markdown、纯文本或 HTML 排成微信公众号正文，检查移动端阅读效果。[安装与使用](docs/install-wechat-article-formatting-skill.md)
 
 ```bash
 pnpx skills add VkRainB/MySkills --skill wechat-article-formatting

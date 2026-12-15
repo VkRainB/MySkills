@@ -12,8 +12,5 @@ temp
 sources
 .claude
 
-# WeChat article workspaces and local test runs
+# Keep credentials from older installations private
 **/.wechat/config.json
-skills/wechat-article-formatting/test/.wechat/
-skills/wechat-article-formatting/test/mock_n8n_server.pid
-__pycache__/
