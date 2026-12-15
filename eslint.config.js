@@ -4,5 +4,6 @@ export default antfu({
   ignores: [
     '**/sources/**',
     '**/skills/**',
+    '**/personal-skills/**',
   ],
 })

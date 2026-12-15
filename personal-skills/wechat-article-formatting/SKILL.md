@@ -7,7 +7,7 @@ description: >-
 metadata:
   author: VkRainB
   version: "2026.12.15"
-  source: https://github.com/VkRainB/MySkills/tree/main/skills/wechat-article-formatting
+  source: https://github.com/VkRainB/MySkills/tree/main/personal-skills/wechat-article-formatting
 ---
 
 # 微信公众号文章排版

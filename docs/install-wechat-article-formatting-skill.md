@@ -1,6 +1,6 @@
 # 安装微信公众号排版技能
 
-[wechat-article-formatting](../skills/wechat-article-formatting/SKILL.md) 由 [VkRainB/MySkills](https://github.com/VkRainB/MySkills) 维护。技能只做本地排版和检查，无需配置账号或安装额外的运行环境。
+[wechat-article-formatting](../personal-skills/wechat-article-formatting/SKILL.md) 由 [VkRainB/MySkills](https://github.com/VkRainB/MySkills) 维护。技能只做本地排版和检查，无需配置账号或安装额外的运行环境。
 
 ## 安装
 
@@ -10,7 +10,7 @@
 pnpx skills add VkRainB/MySkills --skill wechat-article-formatting
 ```
 
-按提示选择客户端。需要全局安装时加 `-g`。也可直接复制整个 [wechat-article-formatting](../skills/wechat-article-formatting/) 目录到客户端的技能目录，例如项目内的 `.claude/skills/`。保留 `SKILL.md` 和相邻的 `references/` 目录。
+按提示选择客户端。需要全局安装时加 `-g`。也可直接复制整个 [wechat-article-formatting](../personal-skills/wechat-article-formatting/) 目录到客户端的技能目录，例如项目内的 `.claude/skills/`。保留 `SKILL.md` 和相邻的 `references/` 目录。
 
 ## 验证
 

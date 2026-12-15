@@ -1,14 +1,16 @@
 # MySkills
 
-Fork of [antfu/skills](https://github.com/antfu/skills) with an additional hand-maintained skill by [VkRainB](https://github.com/VkRainB).
+Fork of [antfu/skills](https://github.com/antfu/skills). Upstream skills live in [skills/](skills/). [VkRainB](https://github.com/VkRainB)'s own skills live in [personal-skills/](personal-skills/).
 
-## Fork-specific skill
+## Personal Skills
 
-[wechat-article-formatting](skills/wechat-article-formatting/SKILL.md) — 将 Markdown、纯文本或 HTML 排成微信公众号正文，检查移动端阅读效果。[安装与使用](docs/install-wechat-article-formatting-skill.md)
+[wechat-article-formatting](personal-skills/wechat-article-formatting/SKILL.md) — 将 Markdown、纯文本或 HTML 排成微信公众号正文，检查移动端阅读效果。[安装与使用](docs/install-wechat-article-formatting-skill.md)
 
 ```bash
 pnpx skills add VkRainB/MySkills --skill wechat-article-formatting
 ```
+
+Add personal skills under `personal-skills/<name>/SKILL.md` with a name unique across both directories. [skills.sh.json](skills.sh.json) makes this directory discoverable by the CLI. No `meta.ts` entry is needed; upstream cleanup only manages `skills/` and `sources/`.
 
 ## Installation
 
@@ -35,9 +37,7 @@ or to install all of them globally:
 pnpx skills add VkRainB/MySkills --skill='*' -g
 ```
 
-## Skills
-
-This repo includes skills from different sources with different scopes.
+## Upstream Skills
 
 ### Hand-maintained Skills
 
